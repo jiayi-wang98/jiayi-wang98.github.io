@@ -12,7 +12,7 @@
   <meta property="og:description" content="Ph.D. student at the University of Washington. Computer architecture for AI, reconfigurable computing (FPGA/CGRA), and AI systems." />
   <meta property="og:type" content="website" />
 
-  <link rel="stylesheet" href="css/style.css?v=20260911-sidebar" />
+  <link rel="stylesheet" href="css/style.css?v=20261223-tapeouts" />
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -214,10 +214,22 @@
             <p class="pub-venue"><span class="badge badge-conf">OCEANS 2019</span> Marseille · pp. 1–7</p>
             <p class="pub-links"><a href="https://doi.org/10.1109/OCEANSE.2019.8867402" target="_blank" rel="noopener">doi:10.1109/OCEANSE.2019.8867402 ↗</a></p>
           </li>
+          <li id="pub-matrix-arithmetic">
+            <p class="pub-title">Bit-Level Characterization of Matrix Arithmetic in Google TPUs and AWS Trainium3</p>
+            <p class="pub-authors"><strong>Jiayi Wang</strong>, Zhichen Zeng, Jingqun Zhang, and Ang Li</p>
+            <p class="pub-venue"><span class="badge badge-review">arXiv preprint</span> · Dec 2026</p>
+            <p class="pub-links"><a href="https://arxiv.org/abs/2612.33741" target="_blank" rel="noopener">arXiv:2612.33741 ↗</a></p>
+          </li>
+          <li id="pub-wattvisor">
+            <p class="pub-title">WattVisor: Stop Paying for Your Neighbor's Watts on Shared GPUs</p>
+            <p class="pub-authors"><strong>Jiayi Wang</strong>, Jingqun Zhang, and Ang Li</p>
+            <p class="pub-venue"><span class="badge badge-review">arXiv preprint</span> · Dec 2026</p>
+            <p class="pub-links"><a href="https://arxiv.org/abs/2612.35900" target="_blank" rel="noopener">arXiv:2612.35900 ↗</a></p>
+          </li>
         </ol>
 
         <h3 class="subhead">Collaborative Publications</h3>
-        <ol class="pubs pubs-collaborative" start="7">
+        <ol class="pubs pubs-collaborative" start="9">
           <li id="pub-step-dllm">
             <p class="pub-title">Step-dLLM: Adaptive Step-aware Sparse Attention for Efficient Diffusion LLM Inference</p>
             <p class="pub-authors">Zhichen Zeng, Xichong Zhang, Junpan Wu, Yifei Zuo, Chi-Chih Chang, <strong>Jiayi Wang</strong>, Maohua Nie, Ji Liu, Ang Li, and Banghua Zhu</p>
@@ -266,14 +278,10 @@
             <p class="pub-authors">Shwet Chitnis, <strong>Jiayi Wang</strong>, Fergus Xu, Ayush Kulkarni, Rampranav Navendran, Juwon Jun, Jingqun Zhang, and Ang Li</p>
             <p class="pub-venue"><a class="badge badge-ws" href="https://oscar-workshop.github.io/Program_2026.html" target="_blank" rel="noopener" title="OSCAR 2026 workshop site">OSCAR 2026</a> Workshop on Open-Source Computer Architecture Research, w/ ISCA 2026, Raleigh, NC · Jun 2026 · <span class="muted">poster</span></p>
           </li>
-        </ol>
-
-        <h3 class="subhead">Preprints</h3>
-        <ol class="pubs">
           <li id="pub-disagmoe">
             <p class="pub-title">DisagMoE: Computation-Communication overlapped MoE Training via Disaggregated AF-Pipe Parallelism</p>
             <p class="pub-authors">Zhichen Zeng, Chi-Chih Chang, <strong>Jiayi Wang</strong>, Zezhou Wang, Ningxin Zheng, Zheng Zhong, Cesar A. Stuardo, Dongyang Wang, Mohamed S. Abdelfattah, Haibin Lin, Banghua Zhu, Ang Li, and Ziheng Jiang</p>
-            <p class="pub-venue"><span class="badge badge-review">Preprint</span> arXiv · May 2026</p>
+            <p class="pub-venue"><span class="badge badge-review">arXiv preprint</span> · May 2026</p>
             <p class="pub-links"><a href="https://arxiv.org/abs/2605.11005" target="_blank" rel="noopener">arXiv:2605.11005 ↗</a></p>
           </li>
         </ol>
@@ -305,38 +313,42 @@
               <h3>Reconfigurable AI Hardware &amp; Accelerator Microarchitecture Research</h3>
               <span class="project-meta"><a href="https://pncel.github.io/" target="_blank" rel="noopener">UW Pᴺ Computer Engineering Lab</a> · PI <a href="https://pncel.github.io/team/ang" target="_blank" rel="noopener">Prof. Ang Li</a> · Aug 2025 – Present</span>
             </header>
-            <p>I design reconfigurable arithmetic units and systolic arrays for AI workloads with diverse numerical formats and matrix shapes. My work spans shared datapaths for mixed-precision computation, native block-scaling support, and flexible arrays for small, non-square GEMMs in LLM serving.</p>
+            <p>I design and characterize arithmetic units and systolic arrays for AI workloads with diverse numerical formats and matrix shapes. My work spans bit-exact accelerator modeling, shared mixed-precision datapaths, native block-scaling support, and flexible arrays for small, non-square GEMMs in LLM serving.</p>
             <ul>
+              <li><strong>TPU &amp; Trainium arithmetic:</strong> characterized BF16/FP8 matrix arithmetic on Google TPU v5e/v6e/v7 and AWS Trainium3 using numerical probes. Built bit-exact instruction-level models and evaluated how accumulation and rounding choices affect model accuracy, area, and energy.</li>
               <li><strong>TransDot — reconfigurable arithmetic:</strong> developed a unified FPU supporting FP4/FP8/FP16/FP32 fused multiply-add, subword SIMD, and dot products with FP16/FP32 accumulation, replacing separate per-format FPUs in FPGA AI engines.</li>
               <li><strong>MFSA — multi-format systolic arrays:</strong> designed a weight-stationary array with a shared dot-product datapath supporting formats from FP32 to FP4/INT4. Introduced <em>online block-scale rebasing</em> to incorporate MX/NVFP4 scales directly into partial sums and reduce block-scaling overhead.</li>
               <li><strong>piPE-SA — pipelined processing elements:</strong> developed timing support for multi-stage PEs in weight- and output-stationary arrays, enabling exploration of PE pipeline depth alongside array size and dataflow.</li>
               <li><strong>Flexible arrays (ongoing):</strong> designing a twisted-torus fabric with an orthogonal wavefront to eliminate diagonal data skew and support runtime partitioning into independently scheduled strips, targeting higher utilization on small, non-square GEMMs.</li>
+              <li><strong>GRAND (ongoing):</strong> developing a GPU architecture that unifies tensor and SIMT compute datapaths and merges tensor memory with the register file, enabling matrix-compute resources to also serve general-purpose workloads. Evaluating the design through 28 nm RTL synthesis and cycle-level simulation of low-precision attention and CUDA applications.</li>
             </ul>
             <div class="project-pubs"><span class="label">Related publications:</span>
               <span class="pub-ref"><a href="#pub-mfsa-iccd">MFSA</a> <span class="badge badge-conf">ICCD 2026</span></span> ·
               <span class="pub-ref"><a href="#pub-transdot">TransDot</a> <span class="badge badge-conf">FCCM 2026</span></span> ·
               <span class="pub-ref"><a href="#pub-pipe-sa">piPE-SA</a> <span class="badge badge-ws">EMC²-11</span></span> ·
-              <span class="pub-ref"><span class="badge badge-review">1 paper under review</span></span>
+              <span class="pub-ref"><a href="#pub-matrix-arithmetic">TPU / Trainium Arithmetic</a> <span class="badge badge-review">arXiv preprint</span></span>
             </div>
           </article>
 
           <article class="project">
             <header class="project-head">
-              <h3>High-Efficiency CGRA–GPU/CPU Integration Research</h3>
+              <h3>High-Efficiency CGRA–GPU Computer Architecture Research</h3>
               <span class="project-meta"><a href="https://pncel.github.io/" target="_blank" rel="noopener">UW Pᴺ Computer Engineering Lab</a> · PI <a href="https://pncel.github.io/team/ang" target="_blank" rel="noopener">Prof. Ang Li</a> · Oct 2024 – Present</span>
             </header>
-            <p>I combine statically scheduled CGRAs with SIMT execution to reduce register-file traffic and instruction-control overhead while preserving the CUDA programming model. This work connects architecture design, compiler development, performance and power modeling, and RTL/FPGA prototyping.</p>
+            <p>I develop energy-efficient CGRA and GPU architectures, from statically scheduled SIMT execution to per-tenant power management on shared GPUs. This work connects architecture design, compiler development, hardware characterization, performance and power modeling, and RTL/FPGA prototyping.</p>
             <ul>
               <li><strong>DICE — GPU architecture:</strong> designed a CGRA-based replacement for the SM's SIMD backend, with a Temporal Memory Coalescing Unit for pipelined memory access and swizzled thread-bank mapping to reduce register-file bank conflicts.</li>
               <li><strong>Performance &amp; energy:</strong> achieved <strong>1.90× energy efficiency, 42% lower power, and 1.16× performance</strong> relative to a modeled NVIDIA Turing SM baseline in GPU-Rodinia evaluation using GPGPU-Sim/GPUWattch. DICE is the subject of a U.S. provisional patent application.</li>
               <li><strong>Compiler &amp; implementation:</strong> built a <em>p-graph</em> compiler, contributed to STEP for mapping SIMT kernels onto the spatial fabric, and extended GPGPU-Sim/GPUWattch for evaluation. Led an <strong>8-member RTL team</strong> developing the RTL implementation and FPGA prototype for architectural validation.</li>
+              <li><strong>WattVisor — per-tenant power management:</strong> characterized power-cap interference on H100/B200 GPUs and proposed per-partition power metering with independent per-GPC voltage/frequency control. A power arbiter reallocates budgets at sub-millisecond intervals using tenant priorities and execution phases.</li>
+              <li><strong>WattVisor evaluation:</strong> in a serving simulator with power models calibrated on H100 and B200, restored a prioritized tenant's time-to-first-token to 1.00–1.07× its same-cap standalone value across evaluated power caps.</li>
               <li><strong>CPU integration (ongoing):</strong> developing a core-private SIMT engine connected to each CPU core's cache hierarchy, with an in-memory thread-launch mechanism to support fine-grained irregular kernels without driver launches or explicit data transfers.</li>
             </ul>
             <div class="project-pubs"><span class="label">Related publications:</span>
               <span class="pub-ref"><a href="#pub-dice-isca">DICE</a> <span class="badge badge-conf">ISCA 2026</span></span> ·
               <span class="pub-ref"><a href="#pub-dice-gpgpu">DICE (thread-pipelined SIMT)</a> <span class="badge badge-ws">GPGPU 2026</span></span> ·
               <span class="pub-ref"><a href="#pub-step">STEP</a> <span class="badge badge-ws">LATTE 2026</span></span> ·
-              <span class="pub-ref"><span class="badge badge-review">1 paper under review</span></span>
+              <span class="pub-ref"><a href="#pub-wattvisor">WattVisor</a> <span class="badge badge-review">arXiv preprint</span></span>
             </div>
           </article>
 
@@ -354,19 +366,6 @@
               <span class="pub-ref"><a href="#pub-dora-oscar">DORA</a> <span class="badge badge-ws">OSCAR 2026</span></span> ·
               <span class="pub-ref"><a href="#pub-precision-cgra">Precision-Aware Communication in CGRAs</a> <span class="badge badge-conf">FCCM 2026</span></span>
             </div>
-          </article>
-
-          <article class="project">
-            <header class="project-head">
-              <h3>GPU Multi-Tenant Power Management Research</h3>
-              <span class="project-meta"><a href="https://pncel.github.io/" target="_blank" rel="noopener">UW Pᴺ Computer Engineering Lab</a> · PI <a href="https://pncel.github.io/team/ang" target="_blank" rel="noopener">Prof. Ang Li</a> · 2026 – Present</span>
-            </header>
-            <p>I investigate how shared GPU power limits create interference between co-located LLM workloads, and how per-tenant power management can protect latency-sensitive inference.</p>
-            <ul>
-              <li><strong>Hardware characterization:</strong> measured power-induced interference on H100/B200-class GPUs, examining how a co-located workload increases a prioritized tenant's time-to-first-token under a shared power cap.</li>
-              <li><strong>Architecture proposal:</strong> proposed per-partition power metering and independent per-GPC voltage/frequency control, coordinated by a power arbiter that reallocates budgets at sub-millisecond intervals based on tenant priority, execution phase, and unused capacity.</li>
-              <li><strong>Simulation results:</strong> evaluated the design using real LLM traces and a serving simulator with power models calibrated on H100 and B200. In simulation, the design restored the prioritized tenant's latency to near its standalone value.</li>
-            </ul>
           </article>
 
           <article class="project">
@@ -498,8 +497,50 @@
     <!-- ===================== CHIPS ===================== -->
     <section id="chips" class="section">
       <div class="container">
-        <h2 class="section-title">Silicon &amp; Chip Photos</h2>
-        <p class="section-lead">A selection of die shots from tape-outs and prototypes I've contributed to.</p>
+        <h2 class="section-title">Silicon &amp; Tape-outs</h2>
+        <p class="section-lead">Selected chips from my research and the student tape-out projects I mentor. As Lead TA, I have mentored 12 TSMC 180nm projects: 5 in 2025 and 7 in 2026.</p>
+        <h3 class="subhead" id="tapeouts-2026">2026 Student Tape-outs &amp; Bring-up</h3>
+        <p class="section-lead">Seven student-designed chips spanning reconfigurable computing, systolic arrays, tactile sensing, and optical-link equalization. My role: Lead TA and mentor, supporting the RTL-to-tape-out flow and post-silicon testing. Photos are extracted from the teams' course reports; select an image to view it at full size.</p>
+        <div class="gallery gallery-2026">
+          <figure class="shot">
+            <a href="images/chip-minidice-2026.png" target="_blank" rel="noopener" aria-label="View MiniDICE annotated die photo at full size">
+              <img src="images/chip-minidice-2026.png" alt="MiniDICE die photograph with annotated I/O pads" width="2524" height="2521" loading="lazy" decoding="async" />
+            </a>
+            <figcaption><strong>MiniDICE</strong> — CGRA-based GPGPU-style accelerator with a SIMT frontend. Student tape-out, 2026.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="images/chip-rta-2026.jpg" target="_blank" rel="noopener" aria-label="View RTA die photo at full size">
+              <img src="images/chip-rta-2026.jpg" alt="Die photograph from the RTA reconfigurable tensor array report" width="1200" height="1200" loading="lazy" decoding="async" />
+            </a>
+            <figcaption><strong>RTA (DORA team)</strong> — dual-mode reconfigurable tensor array for systolic and spatial execution. Student tape-out, 2026.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="images/chip-tactile-compute-2026.jpg" target="_blank" rel="noopener" aria-label="View tactile compute chip die photo at full size">
+              <img src="images/chip-tactile-compute-2026.jpg" alt="Die photograph from the tactile-sensing compute chip report" width="1080" height="1080" loading="lazy" decoding="async" />
+            </a>
+            <figcaption><strong>Tactile Compute</strong> — programmable INT8 CNN–GRU accelerator for tactile-sensor inference. Student tape-out, 2026.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="images/chip-tactile-control-2026.png" target="_blank" rel="noopener" aria-label="View tactile control chip annotated die photo at full size">
+              <img src="images/chip-tactile-control-2026.png" alt="Tactile-sensing control chip die photograph with annotated I/O pads" width="1414" height="1437" loading="lazy" decoding="async" />
+            </a>
+            <figcaption><strong>Tactile Control</strong> — RISC-V-based sensor scanning and chip-to-chip communication. Student tape-out, 2026.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="images/chip-uled-2026.png" target="_blank" rel="noopener" aria-label="View microLED equalizer annotated die photo at full size">
+              <img src="images/chip-uled-2026.png" alt="MicroLED FIR/TCN equalizer die photograph with annotated I/O pads" width="1839" height="1914" loading="lazy" decoding="async" />
+            </a>
+            <figcaption><strong>μLED Equalizer</strong> — dual-mode FIR/TCN digital equalizer for optical signal recovery. Student tape-out, 2026.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="images/chips-samma-2026.png" target="_blank" rel="noopener" aria-label="View the SAMMA Pipette and Vanilla chip photographs at full size">
+              <img src="images/chips-samma-2026.png" alt="Paired annotated die photographs from the SAMMA report comparing Pipette and Vanilla systolic arrays" width="676" height="374" loading="lazy" decoding="async" />
+            </a>
+            <figcaption><strong>SAMMA: Vanilla &amp; Pipette</strong> — two 8×8 systolic-array chips comparing conventional mesh and twisted-torus designs. Two student tape-outs, 2026.</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="subhead">Earlier Silicon &amp; Prototypes</h3>
         <div class="gallery">
           <figure class="shot shot-wide">
             <img src="images/chips-overview.png" alt="Overview of multiple taped-out chip die photos" loading="lazy" />
@@ -535,11 +576,13 @@
         <h2 class="section-title">Teaching, Mentoring &amp; Service</h2>
 
         <h3 class="subhead">Graduate Teaching Assistant — University of Washington <span class="muted" style="font-weight:400">(Jan 2024 – Present)</span></h3>
+        <p class="section-lead">Lead Teaching Assistant (TA) for UW's digital tape-out courses. Mentored 12 TSMC 180nm student projects: 5 in 2025 and 7 in 2026, from RTL design and verification through physical design, tape-out, and post-silicon bring-up.</p>
         <div class="timeline">
           <div class="tl-item">
-            <div class="tl-when">Autumn 2026 <span class="badge badge-review">Current</span></div>
+            <div class="tl-when">Autumn 2026</div>
             <div class="tl-what">
-              <strong>EE538: Post-Tapeout Chip Test</strong>
+              <strong>EE400C / EE538: Chip Bring-Up &amp; Post-Tapeout Test</strong>
+              <p class="muted">Mentored seven teams through FPGA-based test infrastructure, chip bring-up, and post-silicon debugging and characterization. Projects: MiniDICE, RTA, Tactile Compute, Tactile Control, μLED Equalizer, Vanilla, and Pipette. <a href="#tapeouts-2026">View chip photos ↗</a></p>
             </div>
           </div>
           <div class="tl-item">
