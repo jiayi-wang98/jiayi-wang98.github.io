@@ -131,6 +131,8 @@ strong { font-weight: 700; }
 .project-head h3 { font: 700 18px/1.4 var(--serif); margin: 0 0 6px; }
 .project-meta { display: block; font: 11px/1.7 var(--sans); color: var(--muted); }
 .project > p { margin: 10px 0 12px; color: var(--text-soft); font-size: 15px; }
+.project-subhead { margin: 18px 0 8px; font: 700 15px/1.5 var(--serif); color: var(--text); break-after: avoid; }
+.project-paper { display: inline-block; margin-left: 8px; font: 400 11px/1.5 var(--sans); }
 .project ul { margin: 0; padding-left: 19px; display: grid; gap: 8px; }
 .project li { font-size: 14px; color: var(--text-soft); }
 .project li strong { color: var(--text); }

@@ -12,7 +12,7 @@
   <meta property="og:description" content="Ph.D. student at the University of Washington. Computer architecture for AI, reconfigurable computing (FPGA/CGRA), and AI systems." />
   <meta property="og:type" content="website" />
 
-  <link rel="stylesheet" href="css/style.css?v=20261223-tapeouts" />
+  <link rel="stylesheet" href="css/style.css?v=20261223-project-items" />
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -58,7 +58,8 @@
         <a href="#news">News</a>
         <a href="#publications">Publications</a>
         <a href="#research">Research</a>
-        <a href="#about">Education &amp; Interests</a>
+        <a href="#about">Research Interests</a>
+        <a href="#education">Education</a>
         <a href="#experience">Industry Experience</a>
         <a href="#chips">Silicon &amp; Tape-outs</a>
         <a href="#teaching">Teaching &amp; Service</a>
@@ -314,20 +315,36 @@
               <span class="project-meta"><a href="https://pncel.github.io/" target="_blank" rel="noopener">UW Pᴺ Computer Engineering Lab</a> · PI <a href="https://pncel.github.io/team/ang" target="_blank" rel="noopener">Prof. Ang Li</a> · Aug 2025 – Present</span>
             </header>
             <p>I design and characterize arithmetic units and systolic arrays for AI workloads with diverse numerical formats and matrix shapes. My work spans bit-exact accelerator modeling, shared mixed-precision datapaths, native block-scaling support, and flexible arrays for small, non-square GEMMs in LLM serving.</p>
+            <h4 class="project-subhead">TPU/Trainium arithmetic <a class="project-paper" href="https://arxiv.org/abs/2612.33741" target="_blank" rel="noopener">[7] arXiv preprint</a></h4>
             <ul>
-              <li><strong>TPU &amp; Trainium arithmetic:</strong> characterized BF16/FP8 matrix arithmetic on Google TPU v5e/v6e/v7 and AWS Trainium3 using numerical probes. Built bit-exact instruction-level models and evaluated how accumulation and rounding choices affect model accuracy, area, and energy.</li>
-              <li><strong>TransDot — reconfigurable arithmetic:</strong> developed a unified FPU supporting FP4/FP8/FP16/FP32 fused multiply-add, subword SIMD, and dot products with FP16/FP32 accumulation, replacing separate per-format FPUs in FPGA AI engines.</li>
-              <li><strong>MFSA — multi-format systolic arrays:</strong> designed a weight-stationary array with a shared dot-product datapath supporting formats from FP32 to FP4/INT4. Introduced <em>online block-scale rebasing</em> to incorporate MX/NVFP4 scales directly into partial sums and reduce block-scaling overhead.</li>
-              <li><strong>piPE-SA — pipelined processing elements:</strong> developed timing support for multi-stage PEs in weight- and output-stationary arrays, enabling exploration of PE pipeline depth alongside array size and dataflow.</li>
-              <li><strong>Flexible arrays (ongoing):</strong> designing a twisted-torus fabric with an orthogonal wavefront to eliminate diagonal data skew and support runtime partitioning into independently scheduled strips, targeting higher utilization on small, non-square GEMMs.</li>
-              <li><strong>GRAND (ongoing):</strong> developing a GPU architecture that unifies tensor and SIMT compute datapaths and merges tensor memory with the register file, enabling matrix-compute resources to also serve general-purpose workloads. Evaluating the design through 28 nm RTL synthesis and cycle-level simulation of low-precision attention and CUDA applications.</li>
+              <li><strong>Problem &amp; motivation:</strong> Undisclosed arithmetic makes accelerator outputs difficult to reproduce.</li>
+              <li><strong>Solution:</strong> Built bit-exact BF16/FP8 models from probes on Google TPU v5e/v6e/v7 and AWS Trainium3.</li>
+              <li><strong>Results:</strong> Recovered PE dot-product organization, accumulation order and precision, and rounding behavior.</li>
             </ul>
-            <div class="project-pubs"><span class="label">Related publications:</span>
-              <span class="pub-ref"><a href="#pub-mfsa-iccd">MFSA</a> <span class="badge badge-conf">ICCD 2026</span></span> ·
-              <span class="pub-ref"><a href="#pub-transdot">TransDot</a> <span class="badge badge-conf">FCCM 2026</span></span> ·
-              <span class="pub-ref"><a href="#pub-pipe-sa">piPE-SA</a> <span class="badge badge-ws">EMC²-11</span></span> ·
-              <span class="pub-ref"><a href="#pub-matrix-arithmetic">TPU / Trainium Arithmetic</a> <span class="badge badge-review">arXiv preprint</span></span>
-            </div>
+            <h4 class="project-subhead">TransDot <a class="project-paper" href="https://arxiv.org/abs/2605.07245" target="_blank" rel="noopener">[3] FCCM 2026</a></h4>
+            <ul>
+              <li><strong>Problem &amp; motivation:</strong> Replicated FMA lanes inflate area, while high-precision accumulation limits throughput.</li>
+              <li><strong>Solution:</strong> Unified SIMD FMA and dot-product accumulation in a shared, reconfigurable datapath.</li>
+              <li><strong>Results:</strong> FP8 dot products with FP32 accumulation deliver <strong>4× throughput and 2.92× area efficiency</strong> versus FPnew.</li>
+            </ul>
+            <h4 class="project-subhead">MFSA <a class="project-paper" href="https://arxiv.org/abs/2610.19645" target="_blank" rel="noopener">[2] ICCD 2026</a></h4>
+            <ul>
+              <li><strong>Problem &amp; motivation:</strong> Block scaling adds overhead to multi-format arrays.</li>
+              <li><strong>Solution:</strong> Designed a shared multi-format datapath with online block-scale rebasing into partial sums.</li>
+              <li><strong>Results:</strong> Reduced incremental MX overhead by <strong>64.2% in area and 67.5% in energy</strong> versus a naive MX implementation.</li>
+            </ul>
+            <h4 class="project-subhead">piPE-SA <a class="project-paper" href="#pub-pipe-sa">[5] EMC²-11</a></h4>
+            <ul>
+              <li><strong>Problem &amp; motivation:</strong> Single-cycle PEs constrain frequency; naive pipelining breaks array timing.</li>
+              <li><strong>Solution:</strong> Developed pipeline-aware scheduling for weight- and output-stationary arrays.</li>
+              <li><strong>Results:</strong> A five-stage 8×8 implementation achieved <strong>3.45× post-route frequency</strong> versus the single-stage baseline in TSMC 28 nm.</li>
+            </ul>
+            <h4 class="project-subhead">Flexible arrays</h4>
+            <ul>
+              <li><strong>Problem &amp; motivation:</strong> Fixed array shapes underutilize small, non-square GEMMs.</li>
+              <li><strong>Solution:</strong> Designed a twisted-torus fabric with an orthogonal wavefront and runtime strip partitioning.</li>
+              <li><strong>Results:</strong> The design removes diagonal input skew and supports independently scheduled strips matched to workload shapes.</li>
+            </ul>
           </article>
 
           <article class="project">
@@ -336,20 +353,24 @@
               <span class="project-meta"><a href="https://pncel.github.io/" target="_blank" rel="noopener">UW Pᴺ Computer Engineering Lab</a> · PI <a href="https://pncel.github.io/team/ang" target="_blank" rel="noopener">Prof. Ang Li</a> · Oct 2024 – Present</span>
             </header>
             <p>I develop energy-efficient CGRA and GPU architectures, from statically scheduled SIMT execution to per-tenant power management on shared GPUs. This work connects architecture design, compiler development, hardware characterization, performance and power modeling, and RTL/FPGA prototyping.</p>
+            <h4 class="project-subhead">DICE — CGRA-based SIMT Architecture <a class="project-paper" href="https://doi.org/10.1109/ISCA66397.2026.00184" target="_blank" rel="noopener">[1] ISCA 2026</a></h4>
             <ul>
-              <li><strong>DICE — GPU architecture:</strong> designed a CGRA-based replacement for the SM's SIMD backend, with a Temporal Memory Coalescing Unit for pipelined memory access and swizzled thread-bank mapping to reduce register-file bank conflicts.</li>
-              <li><strong>Performance &amp; energy:</strong> achieved <strong>1.90× energy efficiency, 42% lower power, and 1.16× performance</strong> relative to a modeled NVIDIA Turing SM baseline in GPU-Rodinia evaluation using GPGPU-Sim/GPUWattch. DICE is the subject of a U.S. provisional patent application.</li>
-              <li><strong>Compiler &amp; implementation:</strong> built a <em>p-graph</em> compiler, contributed to STEP for mapping SIMT kernels onto the spatial fabric, and extended GPGPU-Sim/GPUWattch for evaluation. Led an <strong>8-member RTL team</strong> developing the RTL implementation and FPGA prototype for architectural validation.</li>
-              <li><strong>WattVisor — per-tenant power management:</strong> characterized power-cap interference on H100/B200 GPUs and proposed per-partition power metering with independent per-GPC voltage/frequency control. A power arbiter reallocates budgets at sub-millisecond intervals using tenant priorities and execution phases.</li>
-              <li><strong>WattVisor evaluation:</strong> in a serving simulator with power models calibrated on H100 and B200, restored a prioritized tenant's time-to-first-token to 1.00–1.07× its same-cap standalone value across evaluated power caps.</li>
-              <li><strong>CPU integration (ongoing):</strong> developing a core-private SIMT engine connected to each CPU core's cache hierarchy, with an in-memory thread-launch mechanism to support fine-grained irregular kernels without driver launches or explicit data transfers.</li>
+              <li><strong>Problem &amp; motivation:</strong> Conventional SIMD execution incurs register-file and instruction-control overhead; fine-grained kernels also pay for driver launches and data transfers.</li>
+              <li><strong>Solution:</strong> Designed a CUDA-compatible CGRA backend with temporal memory coalescing and swizzled register mapping; built a p-graph compiler and contributed to STEP (<a href="#pub-step">[15]</a>). Led an <strong>8-member RTL team</strong> developing the VEGAS Alveo U50 prototype, and developed a core-private SIMT extension with CPU-cache integration and in-memory thread launch.</li>
+              <li><strong>Results:</strong> Achieved <strong>1.90× energy efficiency, 42% lower power, and 1.16× performance</strong> versus a modeled Turing SM on GPU-Rodinia using GPGPU-Sim/GPUWattch. The FPGA prototype supports golden-reference validation and cycle-level telemetry; the CPU extension avoids explicit data transfers and driver launches. Co-inventor on a U.S. provisional patent application.</li>
             </ul>
-            <div class="project-pubs"><span class="label">Related publications:</span>
-              <span class="pub-ref"><a href="#pub-dice-isca">DICE</a> <span class="badge badge-conf">ISCA 2026</span></span> ·
-              <span class="pub-ref"><a href="#pub-dice-gpgpu">DICE (thread-pipelined SIMT)</a> <span class="badge badge-ws">GPGPU 2026</span></span> ·
-              <span class="pub-ref"><a href="#pub-step">STEP</a> <span class="badge badge-ws">LATTE 2026</span></span> ·
-              <span class="pub-ref"><a href="#pub-wattvisor">WattVisor</a> <span class="badge badge-review">arXiv preprint</span></span>
-            </div>
+            <h4 class="project-subhead">GRAND — Unified Tensor/SIMT GPU Architecture</h4>
+            <ul>
+              <li><strong>Problem &amp; motivation:</strong> Separate tensor and vector units leave matrix resources idle on general-purpose workloads and expose vector bottlenecks in low-precision attention.</li>
+              <li><strong>Solution:</strong> Designed unified tensor/SIMT compute cores and merged tensor memory with the register file.</li>
+              <li><strong>Results:</strong> Against a B200-class baseline with equal tensor throughput, cycle-level simulation shows geometric-mean speedups of <strong>1.38× (FP8) and 1.69× (NVFP4)</strong> across four FlashAttention-4 variants and <strong>1.47× across 44 general-purpose CUDA applications</strong>, with <strong>6.5% more SM area</strong> estimated from 28 nm RTL synthesis.</li>
+            </ul>
+            <h4 class="project-subhead">WattVisor — Per-Tenant GPU Power Management <a class="project-paper" href="https://arxiv.org/abs/2612.35900" target="_blank" rel="noopener">[8] arXiv preprint</a></h4>
+            <ul>
+              <li><strong>Problem &amp; motivation:</strong> Shared power caps allow one GPU tenant to throttle another.</li>
+              <li><strong>Solution:</strong> Characterized interference on H100/B200 and designed per-partition metering, independent per-GPC voltage/frequency control, and sub-millisecond budget arbitration using tenant priorities and execution phases.</li>
+              <li><strong>Results:</strong> In a serving simulator calibrated on H100/B200, restored prioritized-tenant time-to-first-token to <strong>1.00–1.07× its same-cap standalone value</strong> across evaluated power caps.</li>
+            </ul>
           </article>
 
           <article class="project">
@@ -358,14 +379,12 @@
               <span class="project-meta"><a href="https://pncel.github.io/" target="_blank" rel="noopener">UW Pᴺ Computer Engineering Lab</a> · PI <a href="https://pncel.github.io/team/ang" target="_blank" rel="noopener">Prof. Ang Li</a> · Mar 2024 – Present</span>
             </header>
             <p>I develop reusable infrastructure for generating and prototyping CGRAs, enabling architecture exploration through configurable processing elements, interconnects, and control logic.</p>
+            <h4 class="project-subhead">DORA <a class="project-paper" href="#pub-dora-oscar">[17] OSCAR 2026</a></h4>
             <ul>
-              <li><strong>RTL generation:</strong> built a parameterized Python framework for customizing processing elements, routing networks, and control flow; used across the lab's CGRA projects for architecture exploration and FPGA prototyping.</li>
-              <li><strong>Precision-aware communication:</strong> investigated how operand precision informs data movement and interconnect design in CGRAs.</li>
+              <li><strong>Problem &amp; motivation:</strong> Rebuilding RTL for each CGRA configuration slows architectural exploration.</li>
+              <li><strong>Solution:</strong> Built a parameterized Python framework with configurable processing elements, routing networks, and control logic, and investigated precision-aware communication.</li>
+              <li><strong>Results:</strong> The framework is used across the lab's CGRA projects for architecture exploration and FPGA prototyping.</li>
             </ul>
-            <div class="project-pubs"><span class="label">Related publications:</span>
-              <span class="pub-ref"><a href="#pub-dora-oscar">DORA</a> <span class="badge badge-ws">OSCAR 2026</span></span> ·
-              <span class="pub-ref"><a href="#pub-precision-cgra">Precision-Aware Communication in CGRAs</a> <span class="badge badge-conf">FCCM 2026</span></span>
-            </div>
           </article>
 
           <article class="project">
@@ -374,10 +393,17 @@
               <span class="project-meta">SABOL Vision Lab, Cultivate Learning · PI Prof. Gail E. Joseph · Feb 2026 – Present</span>
             </header>
             <p>I build multimodal AI agents that analyze classroom video to assess teacher–child interactions and support real-time teacher coaching. <strong>VISTA</strong> (Video Interaction Scoring &amp; Teaching Assistant) combines video-based assessment with live audio/video analysis.</p>
+            <h4 class="project-subhead">VISTA-QEI</h4>
             <ul>
-              <li><strong>VISTA-QEI:</strong> developed a video-analysis agent that scores teacher–child interactions using the QEI framework and generates coaching reports grounded in video evidence.</li>
-              <li><strong>VISTA-RT:</strong> designed a real-time coaching agent integrating live audio/video analysis, rolling context memory, and prioritized prompts delivered through wearable interfaces.</li>
-              <li><strong>Prototyping &amp; evaluation:</strong> implemented working demos and evaluation tools, and presented prototypes to collaborators in AI and early-childhood education.</li>
+              <li><strong>Problem &amp; motivation:</strong> Teacher coaching needs interaction assessments that can be traced to observable classroom evidence.</li>
+              <li><strong>Solution:</strong> Developed a video-analysis agent that scores teacher–child interactions using the QEI framework and grounds coaching reports in video evidence.</li>
+              <li><strong>Results:</strong> Delivered a working prototype and evaluation tools for discussion with AI and early-childhood education collaborators.</li>
+            </ul>
+            <h4 class="project-subhead">VISTA-RT</h4>
+            <ul>
+              <li><strong>Problem &amp; motivation:</strong> Live teacher coaching must retain interaction context while prioritizing timely feedback.</li>
+              <li><strong>Solution:</strong> Designed an agent combining live audio/video analysis, rolling context memory, and prioritized prompts through wearable interfaces.</li>
+              <li><strong>Results:</strong> Implemented a working demonstration and presented the prototype to collaborators for feedback.</li>
             </ul>
           </article>
 
@@ -386,11 +412,11 @@
               <h3>High-Speed Interface Integration Research</h3>
               <span class="project-meta">UW Silicon Systems Research Lab · PI <a href="https://people.ece.uw.edu/shi/" target="_blank" rel="noopener">Prof. C.-J. Richard Shi</a> · Mar 2022 – Dec 2023</span>
             </header>
-            <p>I led RTL design and verification for <strong>CPHY</strong>, a DDR/UCIe-compatible PHY and LPDDR4/4x memory controller, and carried out physical design and SoC integration for a TSMC N28 tape-out.</p>
+            <h4 class="project-subhead">CPHY</h4>
             <ul>
-              <li><strong>Design &amp; verification:</strong> led RTL development, mixed-signal integration, and verification of the memory controller and PHY.</li>
-              <li><strong>Physical design:</strong> performed TSMC N28 physical implementation, including analog/mixed-signal integration, through tape-out.</li>
-              <li><strong>SoC integration:</strong> integrated the controller and PHY with a RISC-V CPU and a deep-learning accelerator.</li>
+              <li><strong>Problem &amp; motivation:</strong> Integrating a CPU and AI accelerator requires a verified memory interface across digital and mixed-signal blocks.</li>
+              <li><strong>Solution:</strong> Led RTL design and verification of a DDR/UCIe-compatible PHY and LPDDR4/4x controller, integrating both with a RISC-V CPU and deep-learning accelerator.</li>
+              <li><strong>Results:</strong> Carried the design through physical implementation and analog/mixed-signal integration for a <strong>TSMC N28 tape-out</strong>.</li>
             </ul>
           </article>
         </div>
@@ -416,7 +442,13 @@
           </article>
         </div>
 
-        <h3 class="subhead">Education</h3>
+      </div>
+    </section>
+
+    <!-- ===================== EDUCATION ===================== -->
+    <section id="education" class="section">
+      <div class="container">
+        <h2 class="section-title">Education</h2>
         <div class="timeline">
           <div class="tl-item">
             <div class="tl-when">Sep 2023 – Jun 2028 <span class="muted">(expected)</span></div>
@@ -456,7 +488,7 @@
         <h2 class="section-title">Industry Experience</h2>
         <div class="timeline">
           <div class="tl-item">
-            <div class="tl-when">Summer 2026</div>
+            <div class="tl-when">Jun 2026 – Sep 2026</div>
             <div class="tl-what">
               <strong>Compute Performance Intern</strong> — NVIDIA Corporation
               <p class="muted">Working on GPU acceleration of Cadence EDA tools.</p>
@@ -542,10 +574,6 @@
 
         <h3 class="subhead">Earlier Silicon &amp; Prototypes</h3>
         <div class="gallery">
-          <figure class="shot shot-wide">
-            <img src="images/chips-overview.png" alt="Overview of multiple taped-out chip die photos" loading="lazy" />
-            <figcaption>Tape-out overview — multiple designs</figcaption>
-          </figure>
           <figure class="shot">
             <img src="images/chip-cphy.png" alt="CPHY DDR/UCIe PHY die photo" loading="lazy" />
             <figcaption>CPHY — DDR/UCIe PHY &amp; LPDDR4x controller (TSMC N28)</figcaption>
@@ -575,7 +603,7 @@
       <div class="container">
         <h2 class="section-title">Teaching, Mentoring &amp; Service</h2>
 
-        <h3 class="subhead">Graduate Teaching Assistant — University of Washington <span class="muted" style="font-weight:400">(Jan 2024 – Present)</span></h3>
+        <h3 class="subhead">Graduate Teaching Assistant (TA) — University of Washington <span class="muted" style="font-weight:400">(Jan 2024 – Present)</span></h3>
         <p class="section-lead">Lead Teaching Assistant (TA) for UW's digital tape-out courses. Mentored 12 TSMC 180nm student projects: 5 in 2025 and 7 in 2026, from RTL design and verification through physical design, tape-out, and post-silicon bring-up.</p>
         <div class="timeline">
           <div class="tl-item">
